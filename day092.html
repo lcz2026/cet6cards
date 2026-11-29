@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>DAY 92 · 词单卡片</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { height:100%; }
+  body {
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+    background:#F6F6F8; color:#1F2329;
+    display:flex; flex-direction:column; overflow:hidden;
+  }
+  .wrap { max-width:480px; width:100%; margin:0 auto; height:100%; display:flex; flex-direction:column; position:relative; background:#F6F6F8; }
+
+  header { padding:14px 18px 10px; flex:none; }
+  .toprow { display:flex; align-items:center; justify-content:space-between; }
+  .daylabel { font-size:15px; font-weight:700; color:#FF6B00; letter-spacing:.5px; }
+  .daylabel small { color:#8A8F99; font-weight:500; margin-left:6px; font-size:12px; }
+  .progress-num { font-size:13px; color:#8A8F99; font-variant-numeric:tabular-nums; }
+  .progress-num b { color:#1F2329; font-weight:700; }
+  .bar { height:4px; background:#E8E8EC; border-radius:99px; margin-top:10px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,#FF9A40,#FF6B00); border-radius:99px; transition:width .25s ease; }
+
+  .stage { flex:1; position:relative; overflow:hidden; margin-top:6px; }
+  .card {
+    position:absolute; inset:10px 18px 8px; background:#fff; border-radius:22px;
+    box-shadow:0 8px 30px rgba(31,35,41,.07), 0 1px 3px rgba(31,35,41,.04);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:30px 26px 26px; text-align:center;
+    transition:transform .18s ease, opacity .18s ease; will-change:transform;
+  }
+  .card.enter-left { transform:translateX(60px); opacity:0; transition:none; }
+  .card.enter-right { transform:translateX(-60px); opacity:0; transition:none; }
+
+  .page-tag { position:absolute; top:16px; right:18px; font-size:11px; color:#C3C7CF; font-weight:500; }
+  .seq-tag { position:absolute; top:16px; left:18px; font-size:11px; color:#C3C7CF; font-weight:600; font-variant-numeric:tabular-nums; }
+
+  .word { font-size:clamp(30px,9vw,44px); font-weight:800; color:#FF6B00; letter-spacing:.2px; line-height:1.15; word-break:break-word; flex-shrink:0; }
+
+  .speak { margin-top:10px; flex-shrink:0; display:inline-flex; align-items:center; gap:7px; background:#FFF3E9; border-radius:99px; padding:6px 14px; border:none; cursor:pointer; }
+  .speak:active { transform:scale(.96); }
+  .speak .ph { font-size:14px; color:#8A8F99; }
+  .speak .ph:empty { display:none; }
+  .speak svg { width:15px; height:15px; flex:none; }
+
+  .defs { margin-top:26px; width:100%; max-width:340px; flex:0 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .card.many .defs { margin-top:14px; }
+  .card.many .def { font-size:15px; line-height:1.5; padding:6px 0; }
+  .def { font-size:18px; line-height:1.65; color:#1F2329; padding:9px 0; border-bottom:1px solid #F2F2F5; }
+  .def:first-child { border-top:1px solid #F2F2F5; }
+  .def .pos { display:inline-block; font-size:12px; color:#FF6B00; background:#FFF3E9; border-radius:6px; padding:1px 7px; margin-right:8px; vertical-align:2px; font-weight:600; }
+  .def .pos:empty { display:none; }
+
+  .marked { position:absolute; bottom:16px; left:18px; font-size:11px; font-weight:600; display:none; }
+  .card.is-star .marked.star { display:block; color:#FF6B00; }
+  .card.is-known .marked.known { display:block; color:#10B981; }
+
+  .actions { flex:none; padding:6px 18px 4px; display:flex; gap:12px; }
+  .btn { flex:1; height:52px; border-radius:16px; font-size:16px; font-weight:700; cursor:pointer; border:none; display:flex; align-items:center; justify-content:center; gap:6px; }
+  .btn:active { transform:scale(.97); }
+  .btn-known { background:#F0FDF6; color:#10B981; border:1.5px solid #BBF0D5; }
+  .btn-star { background:#FFF6EF; color:#FF6B00; border:1.5px solid #FFDDC0; }
+
+  nav { flex:none; padding:10px 18px calc(16px + env(safe-area-inset-bottom)); display:flex; align-items:center; gap:10px; }
+  .nav-arrow { width:52px; height:48px; flex:none; border-radius:99px; background:#fff; border:1px solid #E8E8EC; box-shadow:0 2px 8px rgba(31,35,41,.05); font-size:19px; color:#8A8F99; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .nav-arrow:active { transform:scale(.95); }
+  .nav-next { flex:1; height:48px; border-radius:99px; background:#1F2329; color:#fff; border:none; font-size:15px; cursor:pointer; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .nav-next:active { opacity:.9; }
+  .nav-next .lab { color:#9DA3AE; font-size:11px; font-weight:500; flex:none; }
+  .nav-next .nword { font-weight:700; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  .summary { display:none; flex-direction:column; align-items:center; justify-content:center; padding:30px; text-align:center; }
+  .summary h2 { font-size:24px; margin-bottom:8px; }
+  .summary .sub { color:#8A8F99; font-size:14px; margin-bottom:26px; }
+  .stats { display:flex; gap:14px; margin-bottom:30px; width:100%; max-width:320px; }
+  .stat { flex:1; background:#fff; border-radius:18px; padding:16px 8px; box-shadow:0 4px 16px rgba(31,35,41,.05); }
+  .stat b { display:block; font-size:26px; }
+  .stat span { font-size:12px; color:#8A8F99; }
+  .stat.ok b { color:#10B981; } .stat.star b { color:#FF6B00; }
+  .starlist { width:100%; max-width:340px; max-height:34vh; overflow-y:auto; background:#fff; border-radius:18px; padding:8px 0; box-shadow:0 4px 16px rgba(31,35,41,.05); display:none; }
+  .starlist .st { padding:10px 18px; font-size:14px; display:flex; justify-content:space-between; border-bottom:1px solid #F5F5F7; }
+  .starlist .st:last-child { border-bottom:none; }
+  .starlist .st em { font-style:normal; color:#8A8F99; font-size:12px; max-width:55%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .again { margin-top:22px; height:50px; border-radius:99px; border:none; background:linear-gradient(90deg,#FF9A40,#FF6B00); color:#fff; font-size:16px; font-weight:700; padding:0 34px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="toprow">
+      <div class="daylabel">DAY 92<small>12月5日 · 第365-368页</small></div>
+      <div class="progress-num"><b id="cur">1</b> / <span id="total">80</span></div>
+    </div>
+    <div class="bar"><i id="barfill"></i></div>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="card" id="card">
+      <div class="seq-tag" id="seq"></div>
+      <div class="page-tag" id="pagetag"></div>
+      <div class="word" id="word"></div>
+      <button class="speak" id="speak" aria-label="发音">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <span class="ph" id="phone"></span>
+      </button>
+      <div class="defs" id="defs"></div>
+      <div class="marked known">✓ 已划过</div>
+      <div class="marked star">★ 生词</div>
+    </div>
+
+    <div class="card summary" id="summary">
+      <h2 id="sumTitle">今日词单完成 🎉</h2>
+      <div class="sub" id="sumSub"></div>
+      <div class="stats">
+        <div class="stat ok"><b id="nKnown">0</b><span>认识划过</span></div>
+        <div class="stat star"><b id="nStar">0</b><span>生词待精背</span></div>
+        <div class="stat"><b id="nLeft">0</b><span>还没刷到</span></div>
+      </div>
+      <div class="starlist" id="starlist"></div>
+      <button class="again" id="btnAgain">只刷生词</button>
+    </div>
+  </div>
+
+  <div class="actions" id="actions">
+    <button class="btn btn-known" id="btnKnown">✓ 认识，划过</button>
+    <button class="btn btn-star" id="btnStar">★ 生词，记下</button>
+  </div>
+
+  <nav>
+    <button class="nav-arrow" id="prev">‹</button>
+    <button class="nav-next" id="next"><span class="lab">下一个</span><span class="nword" id="nextword"></span></button>
+    <button class="nav-arrow" id="skip">›</button>
+  </nav>
+</div>
+
+<script>
+const WORDS = [{"word": "republic", "phone": "", "pos": "n.", "defs": ["共和国，共和政体"], "page": 365}, {"word": "escort", "phone": "", "pos": "vt.", "defs": ["护卫，护送 n. 护卫者", "社交伴侣"], "page": 365}, {"word": "shame", "phone": "", "pos": "n.", "defs": ["羞耻，惭愧", "让⼈遗憾的事 vt. 使羞愧 (或惭愧)", "使丢脸"], "page": 365}, {"word": "move", "phone": "", "pos": "vi. vt.", "defs": ["(使) 移动", "搬家，搬迁", "改变 vi. 前进，进展", "采取⾏动，做 (事) vt. 使感动 n. ⾏动", "移动", "搬家", "改变"], "page": 365}, {"word": "brink", "phone": "", "pos": "n.", "defs": ["边缘", "边沿"], "page": 365}, {"word": "electric", "phone": "", "pos": "adj.", "defs": ["⽤电的，发电的", "紧张刺激的 n. 供电，电⼒"], "page": 365}, {"word": "suggestive", "phone": "", "pos": "adj.", "defs": ["使⼈想起…的，暗⽰的"], "page": 365}, {"word": "rid", "phone": "", "pos": "vt.", "defs": ["使摆脱，使消除，使丢弃 adj. 摆脱了的，丢弃了的"], "page": 365}, {"word": "appear", "phone": "", "pos": "vi.", "defs": ["出现", "起源", "问世", "演出", "出庭 vlink. 似乎，好像"], "page": 365}, {"word": "kid", "phone": "", "pos": "n.", "defs": ["⼩孩，年轻⼈ vi. vt. 戏弄，开玩笑 vt. 欺骗，哄骗"], "page": 365}, {"word": "rabbit", "phone": "", "pos": "n.", "defs": ["兔⼦", "兔⾁"], "page": 365}, {"word": "camp", "phone": "", "pos": "n.", "defs": ["度假营", "营地", "营房", "阵营 vi. 扎营，露营"], "page": 365}, {"word": "ultra", "phone": "", "pos": "adj.", "defs": ["极度…的，超级…的 pref. 外，超"], "page": 365}, {"word": "cotton", "phone": "", "pos": "n.", "defs": ["棉花", "棉布", "棉线", "药棉"], "page": 365}, {"word": "cane", "phone": "", "pos": "n.", "defs": ["茎", "藤条", "⼿杖，拐杖 vt. ⽤藤条鞭打"], "page": 365}, {"word": "housework", "phone": "", "pos": "n.", "defs": ["家务活"], "page": 365}, {"word": "metallic", "phone": "", "pos": "adj.", "defs": ["⾦属般的", "⾦属制的"], "page": 365}, {"word": "noise", "phone": "", "pos": "n.", "defs": ["噪⾳，响声", "电⼦⼲扰讯号"], "page": 365}, {"word": "rein", "phone": "", "pos": "n.", "defs": ["缰绳", "控制，主宰", "保护带 vt. 控制"], "page": 365}, {"word": "agree", "phone": "", "pos": "vt. vi.", "defs": ["同意，赞成，答应", "商定，约定 vt. ⼀致同意 vi. (与…) 相符，⼀致"], "page": 365}, {"word": "impatience", "phone": "", "pos": "n.", "defs": ["不耐烦，急躁", "渴望，急切"], "page": 366}, {"word": "agreeable", "phone": "", "pos": "adj.", "defs": ["令⼈愉快的", "乐意的", "可接受的"], "page": 366}, {"word": "rider", "phone": "", "pos": "n.", "defs": ["骑⼿", "附⽂，附加条款"], "page": 366}, {"word": "rejoice", "phone": "", "pos": "vi. vt.", "defs": ["⾮常⾼兴，深感欣喜"], "page": 366}, {"word": "textile", "phone": "", "pos": "n.", "defs": ["织物，纺织品", "纺织业"], "page": 366}, {"word": "get", "phone": "", "pos": "vt.", "defs": ["得到", "去取", "患上", "乘坐", "理解 vi. 达到…地步", "抵达 vlink. (使) 达到，处于，变得"], "page": 366}, {"word": "brief", "phone": "", "pos": "adj.", "defs": ["短暂的", "简洁的 n. 任务简介", "案情摘要", "辩护状 vt. 向 (某⼈) 介绍情况"], "page": 366}, {"word": "your", "phone": "", "pos": "", "defs": ["det. 你的，你们的"], "page": 366}, {"word": "rack", "phone": "", "pos": "n.", "defs": ["⽀架，架⼦", "肋排 vt. 使…痛苦不堪，使受折磨"], "page": 366}, {"word": "mankind", "phone": "", "pos": "n.", "defs": ["⼈类"], "page": 366}, {"word": "lemonade", "phone": "", "pos": "n.", "defs": ["柠檬⽔"], "page": 366}, {"word": "faction", "phone": "", "pos": "n.", "defs": ["派别，派系", "派系之争"], "page": 366}, {"word": "hygiene", "phone": "", "pos": "n.", "defs": ["卫⽣，保健"], "page": 366}, {"word": "dean", "phone": "", "pos": "n.", "defs": ["院⻓，系主任", "教⻓", "泰⽃"], "page": 366}, {"word": "reporter", "phone": "", "pos": "n.", "defs": ["记者"], "page": 366}, {"word": "she", "phone": "", "pos": "pron.", "defs": ["她，它 (指雌性动物) n. ⼥性，雌性"], "page": 366}, {"word": "farming", "phone": "", "pos": "n.", "defs": ["耕种，养殖"], "page": 366}, {"word": "joyful", "phone": "", "pos": "adj.", "defs": ["⾼兴的，令⼈愉快的"], "page": 366}, {"word": "foil", "phone": "", "pos": "n.", "defs": ["箔", "箔纸", "陪衬者", "花剑 vt. 挫败，阻⽌"], "page": 366}, {"word": "dock", "phone": "", "pos": "n.", "defs": ["码头", "港区", "⽉台", "被告席 vi. vt. (使船) 进港", "(航天器) 对接 vt. 扣除 (⼯资等)"], "page": 366}, {"word": "television", "phone": "", "pos": "n.", "defs": ["电视机", "电视节⽬", "电视⼴播业"], "page": 367}, {"word": "deck", "phone": "", "pos": "n.", "defs": ["甲板", "(⻋、船的) 层", "⼀副 (牌) n. ⽊质平台", "(录⾳机的) ⾛带装置 vt. 装饰，装点"], "page": 367}, {"word": "commander", "phone": "", "pos": "n.", "defs": ["指挥官，⻓官"], "page": 367}, {"word": "steamy", "phone": "", "pos": "adj.", "defs": ["(地⽅) 闷热潮湿的"], "page": 367}, {"word": "bitch", "phone": "", "pos": "n.", "defs": ["泼妇，坏⼥⼈", "⺟狗", "讨厌的事 vi. 说坏话，抱怨"], "page": 367}, {"word": "peddle", "phone": "", "pos": "vt.", "defs": ["叫卖，兜售", "宣传，传播"], "page": 367}, {"word": "born", "phone": "", "pos": "vt.", "defs": ["出⽣，出世", "出现，形成 adj. 天⽣的"], "page": 367}, {"word": "iceberg", "phone": "", "pos": "n.", "defs": ["冰⼭"], "page": 367}, {"word": "realisation", "phone": "", "pos": "n.", "defs": ["认识，领悟", "实现"], "page": 367}, {"word": "unleash", "phone": "", "pos": "vt.", "defs": ["释放，发泄 (感情等)", "放 (动物)"], "page": 367}, {"word": "horn", "phone": "", "pos": "n.", "defs": ["(动物的) ⻆", "(乐器) 号", "喇叭"], "page": 367}, {"word": "separate", "phone": "", "pos": "adj.", "defs": ["单独的，分开的", "不同的 vt. vi. (使) 分开 vt. 隔开，阻隔", "区分 vi. 分居"], "page": 367}, {"word": "circus", "phone": "", "pos": "n.", "defs": ["⻢戏团", "⻢戏表演", "环形⼴场"], "page": 367}, {"word": "slice", "phone": "", "pos": "n.", "defs": ["薄⽚", "部分 vt. 把…切成 (薄) ⽚", "⼤幅削减 vi. vt. 切，割，划"], "page": 367}, {"word": "momentary", "phone": "", "pos": "adj.", "defs": ["瞬息的，⽚刻的，短暂的"], "page": 367}, {"word": "trunk", "phone": "", "pos": "n.", "defs": ["树⼲", "后备箱", "⼤箱⼦", "象鼻"], "page": 367}, {"word": "fingerprint", "phone": "", "pos": "n.", "defs": ["指纹 vt. 提取…的指纹"], "page": 367}, {"word": "paste", "phone": "", "pos": "vt.", "defs": ["粘贴，黏合 vt. vi. 粘贴 (⽂本、图⽚等) n. 酱", "⾯糊", "糨糊"], "page": 367}, {"word": "beef", "phone": "", "pos": "n.", "defs": ["⽜⾁", "抱怨，怨恨"], "page": 367}, {"word": "race", "phone": "", "pos": "n.", "defs": ["赛跑，竞速⽐赛", "竞争", "种族 vi. vt. 参加⽐赛", "(使) 快速移动"], "page": 367}, {"word": "focus", "phone": "'fokəs", "pos": "n.", "defs": ["焦点，焦距", "中心 vt. vi. (使) 聚焦", "(使) 集中"], "page": 368}, {"word": "towel", "phone": "", "pos": "n.", "defs": ["⽑⼱ vt. ⽤⽑⼱擦"], "page": 368}, {"word": "equator", "phone": "", "pos": "n.", "defs": ["⾚道"], "page": 368}, {"word": "pray", "phone": "", "pos": "vi. vt.", "defs": ["祈望，祈求", "祈祷，祷告 adv. (⽤于提问或要求) 请问，请"], "page": 368}, {"word": "wavy", "phone": "", "pos": "adj.", "defs": ["波纹状的，波浪形的"], "page": 368}, {"word": "yell", "phone": "", "pos": "vi. vt.", "defs": ["⼤喊，吼叫 n. ⼤喊，吼叫"], "page": 368}, {"word": "staple", "phone": "", "pos": "adj.", "defs": ["主要的，基本的，重要的 n. 订书钉", "基本⻝物", "⽀柱产品 vt. ⽤订书钉装订"], "page": 368}, {"word": "handsome", "phone": "", "pos": "adj.", "defs": ["(男⼈) 帅⽓的", "美观的", "巨额的"], "page": 368}, {"word": "audience", "phone": "", "pos": "n.", "defs": ["观众，听众，读者", "正式会⻅"], "page": 368}, {"word": "millionaire", "phone": "", "pos": "n.", "defs": ["百万富翁"], "page": 368}, {"word": "neutral", "phone": "'nʊtrəl", "pos": "adj.", "defs": ["中⽴的", "中性的", "素净的 n. (汽⻋排档) 空档", "中⽴者"], "page": 368}, {"word": "paint", "phone": "", "pos": "n.", "defs": ["油漆", "绘画颜料 vt. vi. 在…上刷油漆", "(⽤颜料) 画"], "page": 368}, {"word": "June", "phone": "", "pos": "n.", "defs": ["六⽉"], "page": 368}, {"word": "hand", "phone": "", "pos": "n.", "defs": ["⼿", "帮忙", "影响", "指针 vt. 递，给"], "page": 368}, {"word": "scream", "phone": "", "pos": "vi. vt.", "defs": ["尖叫", "⾼声喊 vi. 发出⼤⽽尖的声⾳ n. 尖叫，呼啸声", "可笑的⼈ (或物)"], "page": 368}, {"word": "wing", "phone": "", "pos": "n.", "defs": ["翅膀", "机翼", "侧翼", "派，翼"], "page": 368}, {"word": "necklace", "phone": "", "pos": "n.", "defs": ["项链"], "page": 368}, {"word": "sound", "phone": "", "pos": "n.", "defs": ["声⾳，声响 vt. vi. 听起来", "鸣警报 adj. 合理的，正确的", "完好的，健康的 adj. 透彻的，全⾯的", "酣畅的"], "page": 368}, {"word": "eve", "phone": "", "pos": "n.", "defs": ["前⼣，前⼀段时间", "傍晚"], "page": 368}, {"word": "glider", "phone": "", "pos": "n.", "defs": ["滑翔机"], "page": 368}];
+const STORE_KEY = 'wc_day92';
+let state = load() || { known: [], star: [], last: 0, starOnly: false };
+if (!Array.isArray(state.known)) state.known = [];
+if (!Array.isArray(state.star)) state.star = [];
+if (typeof state.last !== 'number' || state.last < 0 || state.last > WORDS.length - 1) state.last = 0;
+
+function load(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)); } catch(e){ return null; } }
+function save(){ state.last = i; try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){} }
+
+const $ = id => document.getElementById(id);
+const card = $('card'), summary = $('summary');
+
+function isStar(idx){ return state.star[idx]; }
+function isKnown(idx){ return state.known[idx]; }
+
+// 🔧 v2 修复：二刷改用「快照队列」——点「只刷生词」那一刻锁定生词清单，
+// 刷完队列必进结算页。旧版实时按生词标记重算：二刷中点「认识划过」会把词
+// 从生词里移走，最后一个被移走后列表瞬间回退成全部单词，导致无法结算、
+// 继续往后刷全部单词，且中途移词还会跳过下一个词。
+function buildQueue(){ return WORDS.map((_,k)=>k).filter(k=>isStar(k)); }
+function visibleIndices(){
+  if (state.starOnly) return Array.isArray(state.queue) ? state.queue : [];
+  return WORDS.map((_,k)=>k);
+}
+
+// 旧版存档恢复：starOnly 但无队列 → 用当前生词重建；无生词 → 退出二刷模式
+if (state.starOnly) {
+  if (!Array.isArray(state.queue) || !state.queue.length) {
+    const q = buildQueue();
+    if (q.length) state.queue = q; else state.starOnly = false;
+  }
+} else { state.queue = null; }
+
+let i = Math.min(state.last, WORDS.length - 1);
+if (state.starOnly && state.queue.indexOf(i) === -1) i = state.queue[0];
+
+function render(dir){
+  let vis = visibleIndices();
+  if (!vis.length) { state.starOnly = false; state.queue = null; vis = visibleIndices(); }  // 队列空兜底：回全部模式
+  let pos = vis.indexOf(i); if (pos === -1) { i = vis[0] || 0; pos = 0; }  // 位置失效兜底：重置后同步修正 pos，防止页码显示 0
+  const w = WORDS[i];
+  summary.style.display = 'none';
+  card.style.display = 'flex';
+  if (dir === 1) { card.classList.add('enter-left'); } else if (dir === -1) { card.classList.add('enter-right'); }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ card.classList.remove('enter-left','enter-right'); }));
+
+  $('seq').textContent = '#' + (i+1);
+  $('pagetag').textContent = '第' + w.page + '页';
+  $('word').textContent = w.word;
+  $('phone').textContent = w.phone ? '/' + w.phone + '/' : '';
+  const defs = $('defs'); defs.innerHTML = '';
+  const defArr = w.defs.length ? w.defs : ['—'];
+  defArr.forEach(t => {
+    const div = document.createElement('div'); div.className = 'def';
+    const pos = document.createElement('span'); pos.className = 'pos'; pos.textContent = w.pos;
+    div.appendChild(pos); div.appendChild(document.createTextNode(t));
+    defs.appendChild(div);
+  });
+  card.classList.toggle('many', defArr.length >= 8);
+  card.classList.toggle('is-star', !!isStar(i));
+  card.classList.toggle('is-known', !!isKnown(i));
+
+  const nextIdx = vis[(pos+1) % vis.length];
+  $('nextword').textContent = WORDS[nextIdx].word;
+  $('cur').textContent = pos + 1;
+  $('total').textContent = vis.length;
+  $('barfill').style.width = ((pos+1)/vis.length*100) + '%';
+  if (state.starOnly) { $('btnAgain').textContent = '返回全部'; } else { $('btnAgain').textContent = '只刷生词'; }
+  save();
+  speak(false);
+}
+
+function speak(loud){
+  if (!('speechSynthesis' in window)) return;
+  if (!loud && document.hidden) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(WORDS[i].word);
+    u.lang = 'en-US'; u.rate = .92;
+    speechSynthesis.speak(u);
+  } catch(e){}
+}
+
+function go(step){
+  const vis = visibleIndices();
+  let pos = vis.indexOf(i);
+  pos = (pos + step + vis.length) % vis.length;
+  i = vis[pos];
+  render(step > 0 ? 1 : -1);
+}
+
+function mark(kind, val){
+  const posBefore = visibleIndices().indexOf(i);  // 以点击那一刻的队列为准
+  if (kind === 'known') { state.known[i] = val; if (val) state.star[i] = false; }
+  else { state.star[i] = val; if (val) state.known[i] = false; }
+  save();
+  if (posBefore === -1) { render(0); return; }
+  const vis = visibleIndices();
+  if (posBefore === vis.length - 1) { render(0); setTimeout(finishMaybe, 350); }
+  else { i = vis[Math.min(posBefore + 1, vis.length - 1)]; render(1); }
+}
+
+function finishMaybe(){
+  const vis = visibleIndices();
+  const pos = vis.indexOf(i);
+  if (pos === vis.length - 1) showSummary();
+}
+
+function showSummary(){
+  card.style.display = 'none';
+  summary.style.display = 'flex';
+  $('actions').style.visibility = 'hidden';
+  const nK = WORDS.filter((_,k)=>isKnown(k)).length;
+  const nS = WORDS.filter((_,k)=>isStar(k)).length;
+  $('nKnown').textContent = nK; $('nStar').textContent = nS;
+  $('nLeft').textContent = WORDS.length - nK - nS;
+  $('sumSub').textContent = state.starOnly ? '生词二刷完毕，晚 21:00 复盘见' : WORDS.length + ' 词快过完成，晚上复盘时告诉我生词背了没';
+  const list = $('starlist'); list.innerHTML = '';
+  if (nS > 0) {
+    list.style.display = 'block';
+    WORDS.forEach((w,k)=>{ if (isStar(k)) {
+      const row = document.createElement('div'); row.className = 'st';
+      row.innerHTML = '<b style="color:#FF6B00">' + w.word + '</b><em>' + (w.defs[0]||'') + '</em>';
+      row.onclick = () => { i = k; state.starOnly = false; $('actions').style.visibility = 'visible'; render(0); };
+      list.appendChild(row);
+    }});
+  } else { list.style.display = 'none'; }
+}
+
+$('btnKnown').onclick = () => mark('known', !isKnown(i));
+$('btnStar').onclick = () => mark('star', !isStar(i));
+$('prev').onclick = () => go(-1);
+$('next').onclick = () => { const vis = visibleIndices(); const pos = vis.indexOf(i); if (pos === vis.length-1) finishMaybe(); else go(1); };
+$('skip').onclick = () => go(1);
+$('speak').onclick = () => speak(true);
+$('btnAgain').onclick = () => {
+  if (!state.starOnly) {
+    const q = buildQueue();
+    if (!q.length) { alert('目前没有生词，全部划过 ✓'); return; }
+    state.fullLast = i;                        // 记住一刷位置：退出二刷时回到这里，不再甩回 #1
+    state.starOnly = true; state.queue = q;   // 快照队列：进入二刷时锁定生词清单
+  } else {
+    state.starOnly = false; state.queue = null;
+    if (typeof state.fullLast === 'number' && state.fullLast >= 0 && state.fullLast < WORDS.length) i = state.fullLast;
+    state.fullLast = null;
+  }
+  $('actions').style.visibility = 'visible';
+  const vis = visibleIndices();
+  if (vis.indexOf(i) === -1) i = vis[0] || 0;
+  render(0);
+};
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') go(-1);
+  if (e.key === 'ArrowRight') go(1);
+});
+
+let sx = 0, dx = 0, swiping = false;
+const stage = $('stage');
+stage.addEventListener('touchstart', e => { if (summary.style.display === 'flex') return; sx = e.touches[0].clientX; dx = 0; swiping = true; card.style.transition = 'none'; }, {passive:true});
+stage.addEventListener('touchmove', e => { if (!swiping) return; dx = e.touches[0].clientX - sx; card.style.transform = 'translateX(' + dx + 'px)'; card.style.opacity = String(1 - Math.min(Math.abs(dx)/300, .5)); }, {passive:true});
+stage.addEventListener('touchend', () => {
+  if (!swiping) return; swiping = false;
+  card.style.transition = ''; card.style.transform = ''; card.style.opacity = '';
+  if (dx < -55) go(1); else if (dx > 55) go(-1);
+});
+
+render(0);
+</script>
+</body>
+</html>
