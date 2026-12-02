@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>DAY 89 · 翻译日 · 押题</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif; background:#F6F6F8; color:#1F2329; line-height:1.7; }
+  .wrap { max-width:480px; width:100%; margin:0 auto; padding:18px 16px calc(28px + env(safe-area-inset-bottom)); }
+  header { padding:6px 4px 14px; }
+  .daylabel { font-size:15px; font-weight:700; color:#FF6B00; letter-spacing:.5px; }
+  .daylabel small { color:#8A8F99; font-weight:500; margin-left:6px; font-size:12px; }
+  .why { margin-top:10px; font-size:14px; color:#5A6070; background:#fff; border-radius:14px; padding:12px 14px; box-shadow:0 2px 10px rgba(31,35,41,.04); line-height:1.9; }
+  .card { background:#fff; border-radius:16px; padding:16px 16px 14px; margin-top:14px; box-shadow:0 2px 10px rgba(31,35,41,.04); }
+  .c-t { font-size:16px; font-weight:700; }
+  .c-s { font-size:12px; color:#8A8F99; margin:2px 0 10px; }
+  .lbl { display:inline-block; font-size:16px; font-weight:700; color:#FF6B00; background:#FFF3E8; border:1.5px solid #FFD9B8; border-radius:10px; padding:5px 14px; margin:0 6px 12px 0; }
+  .desc { font-size:14px; color:#3B4150; margin-bottom:12px; }
+  .words { display:flex; flex-wrap:wrap; gap:8px 8px; margin-bottom:12px; max-width:100%; }
+  .words span { font-size:18px; font-weight:700; color:#FF6B00; background:#FFF7ED; border:1.5px solid #FFD9B8; border-radius:10px; padding:5px 14px; letter-spacing:.3px; max-width:100%; word-break:break-word; min-width:0; }
+  .words .wl { font-size:17px; font-weight:700; color:#5B6472; background:#F2F3F5; border:1.5px solid #E5E6EB; padding:5px 14px; align-self:center; border-radius:10px; }
+  .exprl { font-size:16px; color:#1F2329; margin-bottom:10px; line-height:1.7; }
+  .exprl b { color:#C2410C; }
+  .ex { background:#F6F6F8; border-radius:12px; padding:12px 14px; margin-top:4px; }
+  .ex .zh { font-size:14px; font-weight:600; }
+  .ex .en { font-size:13px; color:#3B82F6; margin-top:6px; }
+  .ex .tag { display:inline-block; font-size:11px; color:#16A34A; background:#F0FDF4; border-radius:6px; padding:1px 8px; margin-top:8px; }
+  .prompt { background:#FFF7ED; border-left:4px solid #FF6B00; border-radius:0 12px 12px 0; padding:14px; font-size:16px; font-weight:600; line-height:1.9; }
+  .rv { background:#F6F6F8; border-radius:12px; padding:12px 14px; margin-top:12px; font-size:13px; color:#5A6070; }
+  .rv .hint { text-align:center; font-size:12px; color:#8A8F99; }
+  .rv .body { display:none; margin-top:8px; }
+  .rv.open .body { display:block; }
+  .rv.open .hint { display:none; }
+  .rv .li { margin:3px 0; }
+  .rv .en { color:#3B82F6; margin-top:8px; font-size:13px; }
+  .rv .cmt { margin-top:8px; font-size:12px; color:#16A34A; }
+  .pairs { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:12px; }
+  .pairs > div { background:#F6F6F8; border-radius:10px; padding:8px 10px; }
+  .pairs b { display:block; font-size:13px; }
+  .pairs small { font-size:11px; color:#8A8F99; }
+  /* ── v2 背诵译文 ── */
+  .recite { background:#F0F7FF; border:1.5px solid #C7DDF8; border-radius:14px; padding:14px 14px 10px; margin-top:12px; cursor:pointer; }
+  .r-hint { text-align:center; font-size:12px; color:#8A8F99; margin-bottom:10px; }
+  .recite.hide-en .r-hint { color:#2563EB; font-weight:700; }
+  .seg { background:#fff; border-radius:12px; padding:12px 14px; margin-bottom:10px; }
+  .s-label { display:inline-block; font-size:12px; font-weight:700; color:#fff; background:#3B82F6; border-radius:8px; padding:2px 10px; margin-bottom:8px; }
+  .sam-en { font-size:20px; line-height:1.9; color:#111827; font-weight:500; letter-spacing:.2px; }
+  .recite.hide-en .sam-en { display:none; }
+  .sam-zh { font-size:15px; color:#6B7280; margin-top:8px; line-height:1.8; }
+  .recite.hide-en .sam-zh { color:#2563EB; }
+  /* ── 词汇板块 ── */
+  .cw { display:flex; flex-wrap:wrap; gap:8px; }
+  .cw span { font-size:16px; font-weight:600; color:#1D4ED8; background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:10px; padding:6px 12px; line-height:1.5; }
+  .cw em { font-style:normal; font-size:13px; font-weight:500; color:#6B7280; margin-left:4px; }
+  .kw-item { display:flex; justify-content:space-between; align-items:baseline; gap:10px; border-bottom:1px dashed #E5E7EB; padding:10px 2px; }
+  .kw-item:last-child { border-bottom:none; }
+  .kw-item b { font-size:17px; color:#111827; font-weight:600; line-height:1.5; }
+  .kw-item .zh { font-size:15px; color:#C2410C; font-weight:600; text-align:right; flex-shrink:0; }
+  .foot { margin-top:16px; }
+  .done { text-align:center; font-size:12px; color:#8A8F99; background:#fff; border-radius:12px; padding:12px; box-shadow:0 2px 10px rgba(31,35,41,.04); line-height:1.8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="daylabel">🔥 热点押题 · 中餐申遗成功<small>12月2日 · 周三 · 加餐卡</small></div>
+  <div class="why"><b>出题说明：</b>12月1日"中餐"正式列入联合国教科文组织人类非物质文化遗产代表作名录——六级翻译中国文化类高频题材。本题按历年真题风格命制：事件背景＋内涵＋数字＋意义，被动句/数字翻译/not only…but also 全覆盖。打法：中文自己动笔翻 → 写不出就逐句对照背下来 → 遮英文自测 → 回微信「翻译已背」</div>
+</header>
+
+<div class="card">
+  <div class="c-t">📦 今日弹药</div>
+  <div class="c-s">词汇块 · 申遗/世界认可类</div>
+  <div class="lbl">列入名录 / 享誉世界</div>
+  <div class="words"><span>be added to</span><span>be included in</span><span>be inscribed on</span><span>enjoy a high reputation</span><span>gain worldwide recognition</span></div><div class="words"><span>搭配数字：more than 700,000</span><span>over 180 countries and regions</span><span>dozens of</span></div><div class="words"><span>高级句型：serve as a window for…</span><span>not only… but also…</span></div>
+</div>
+
+<div class="card">
+  <div class="c-t">🎯 六级翻译押题 · 中餐申遗成功</div>
+  <div class="c-s">真题风格命制 · 先自己动笔翻，写不出来再对照背</div>
+  <div class="prompt">2026年12月，"中餐"（Chinese cuisine）被正式列入联合国教科文组织人类非物质文化遗产（intangible cultural heritage）代表作名录。中餐是中国人关于食材选择、烹饪及享用美食的知识和实践，融汇于中国人的日常生活。中餐烹饪技法丰富，仅常用的就有炒、蒸、炖等数十种，追求色、香、味、形的协调统一。如今，中餐在世界各地越来越受欢迎。目前，海外中餐厅已超过70万家，分布在180多个国家和地区。中餐不仅满足了人们的味蕾，也成为世界了解中国文化的重要窗口。</div>
+  <div class="recite" onclick="this.classList.toggle('hide-en')"><div class="r-hint">👆 点这里遮住英文 · 看中文回忆 · 再点恢复</div><div class="seg"><div class="s-label">第 1 句</div><div class="sam-zh">2026年12月，"中餐"（Chinese cuisine）被正式列入联合国教科文组织人类非物质文化遗产（intangible cultural heritage）代表作名录。</div><div class="sam-en">In December 2026, Chinese cuisine was officially added to the Representative List of the Intangible Cultural Heritage of Humanity by UNESCO.</div></div><div class="seg"><div class="s-label">第 2 句</div><div class="sam-zh">中餐是中国人关于食材选择、烹饪及享用美食的知识和实践，融汇于中国人的日常生活。</div><div class="sam-en">Chinese cuisine refers to the knowledge and practices of the Chinese people in selecting, cooking and enjoying food, and it is deeply rooted in their daily life.</div></div><div class="seg"><div class="s-label">第 3 句</div><div class="sam-zh">中餐烹饪技法丰富，仅常用的就有炒、蒸、炖等数十种，追求色、香、味、形的协调统一。</div><div class="sam-en">Chinese cooking techniques are rich and varied, with dozens of commonly used methods such as stir-frying, steaming and stewing. Chinese food pursues the harmony of color, aroma, taste and shape.</div></div><div class="seg"><div class="s-label">第 4 句</div><div class="sam-zh">如今，中餐在世界各地越来越受欢迎。</div><div class="sam-en">Today, Chinese cuisine is becoming more and more popular around the world.</div></div><div class="seg"><div class="s-label">第 5 句</div><div class="sam-zh">目前，海外中餐厅已超过70万家，分布在180多个国家和地区。</div><div class="sam-en">At present, there are more than 700,000 Chinese restaurants overseas, covering over 180 countries and regions.</div></div><div class="seg"><div class="s-label">第 6 句</div><div class="sam-zh">中餐不仅满足了人们的味蕾，也成为世界了解中国文化的重要窗口。</div><div class="sam-en">Chinese food not only satisfies people&#x27;s appetite, but also serves as an important window for the world to understand Chinese culture.</div></div></div>
+</div>
+
+<div class="card">
+  <div class="c-t">⭐ 亮点表达（本题专属·背这几个就够）</div>
+  <div class="c-s">题干括注的英文（Chinese cuisine / intangible cultural heritage）必须原样用上，不要自己换说法</div>
+  <div class="ov-item"><div class="ov-en">be added to（想冲高分换 be inscribed on）</div><div class="ov-zh">被列入……名录</div></div><div class="ov-item"><div class="ov-en">refer to</div><div class="ov-zh">是指（下定义句，翻译第一神器）</div></div><div class="ov-item"><div class="ov-en">be deeply rooted in</div><div class="ov-zh">深深植根于 / 融汇于</div></div><div class="ov-item"><div class="ov-en">stir-frying, steaming and stewing</div><div class="ov-zh">炒、蒸、炖（技法用动名词并列）</div></div><div class="ov-item"><div class="ov-en">the harmony of color, aroma, taste and shape</div><div class="ov-zh">色、香、味、形的协调统一</div></div><div class="ov-item"><div class="ov-en">more than 700,000 / over 180</div><div class="ov-zh">70多万家 / 180多个（数字必须译准）</div></div><div class="ov-item"><div class="ov-en">not only … but also …</div><div class="ov-zh">不仅……而且……（真题结尾标配）</div></div><div class="ov-item"><div class="ov-en">serve as a window for</div><div class="ov-zh">成为……的重要窗口</div></div>
+</div>
+
+<div class="card">
+  <div class="c-t">📌 话题常见词（中餐/饮食文化类都用得上）</div>
+  <div class="c-s">先混个眼熟，翻译时来挑</div>
+  <div class="cw"><span>ingredient<em>食材</em></span><span>flavor<em>口味</em></span><span>aroma<em>香气</em></span><span>nutrition<em>营养</em></span><span>recipe<em>食谱</em></span><span>cooking technique<em>烹饪技法</em></span><span>festival<em>节庆</em></span><span>family reunion<em>团聚</em></span><span>cultural heritage<em>文化遗产</em></span><span>enjoy a high reputation<em>享有盛誉</em></span><span>appetite<em>胃口/味蕾</em></span></div>
+</div>
+
+<div class="foot">
+  <div class="done">翻完/背完回微信「翻译已背」✓ 背下来就是你的</div>
+</div>
+</div>
+</body>
+</html>
