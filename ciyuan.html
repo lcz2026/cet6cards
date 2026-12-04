@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>词元押题 · 四版全</title>
+<title>词元押题 · 版本一</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif; background:#F6F6F8; color:#1F2329; line-height:1.7; }
@@ -15,8 +15,6 @@
   .card { background:#fff; border-radius:16px; padding:16px 16px 14px; margin-top:14px; box-shadow:0 2px 10px rgba(31,35,41,.04); }
   .c-t { font-size:16px; font-weight:700; }
   .c-s { font-size:12px; color:#8A8F99; margin:2px 0 10px; }
-  .v-tag { display:inline-block; font-size:12px; font-weight:700; color:#fff; background:#FF6B00; border-radius:8px; padding:3px 12px; margin-bottom:8px; }
-  .v-tag.v2 { background:#3B82F6; } .v-tag.v3 { background:#10B981; } .v-tag.v4 { background:#8B5CF6; }
   .prompt { background:#FFF7ED; border-left:4px solid #FF6B00; border-radius:0 12px 12px 0; padding:14px; font-size:16px; font-weight:600; line-height:1.9; }
   .recite { background:#F0F7FF; border:1.5px solid #C7DDF8; border-radius:14px; padding:14px 14px 10px; margin-top:12px; cursor:pointer; }
   .r-hint { text-align:center; font-size:12px; color:#8A8F99; margin-bottom:10px; }
@@ -28,6 +26,10 @@
   .recite.hide-en .sam-en { display:none; }
   .sam-zh { font-size:15px; color:#6B7280; margin-top:8px; line-height:1.8; }
   .recite.hide-en .sam-zh { color:#2563EB; }
+  .ov-item { border-bottom:1px dashed #E5E7EB; padding:9px 2px; }
+  .ov-item:last-child { border-bottom:none; }
+  .ov-en { font-size:15px; font-weight:600; color:#1F2329; line-height:1.6; }
+  .ov-zh { font-size:13px; color:#C2410C; margin-top:2px; }
   .foot { margin-top:16px; }
   .done { text-align:center; font-size:12px; color:#8A8F99; background:#fff; border-radius:12px; padding:12px; box-shadow:0 2px 10px rgba(31,35,41,.04); line-height:1.8; }
 </style>
@@ -35,44 +37,24 @@
 <body>
 <div class="wrap">
 <header>
-  <div class="daylabel">🔥 热点押题 · 词元 · 四版全<small>12月4日 · 加餐卡</small></div>
-  <div class="why"><b>用法：</b>版本一是已验收的标配版；版本二仿无人机真题（生活/工作场景对仗）；版本三仿青藏高原句式（不仅…而且／人们有理由相信）；版本四仿黄土高原结构（过去/现在/未来）。四版共用同一套弹药（定义句、trillion、惠及、水电比喻），背熟一版再换骨架就快。打法：中文动笔翻 → 对照译文 → 遮英文自测 → 回微信「翻译已背」</div>
+  <div class="daylabel">🔥 词元押题 · 版本一<small>标配版 · 12月4日</small></div>
+  <div class="why"><b>结构：</b>定义→发展→消耗→数字→惠及→意义。四版共用核心弹药都在这版：定义句、trillion、惠及、水电比喻。先背熟这版，再看其他版换骨架。</div>
 </header>
 
-<!-- ================= 版本一 ================= -->
 <div class="card">
-  <div class="v-tag">版本一 · 标配版（已验收）</div>
-  <div class="c-s">定义→发展→消耗→数字→惠及→意义</div>
+  <div class="c-t">🎯 中文题干</div>
+  <div class="c-s">先自己动笔翻，写不出来再对照背</div>
   <div class="prompt">词元是人工智能大模型处理语言文字的最小单位。近年来，中国人工智能产业蓬勃发展，大模型技术日新月异，聊天、写作、翻译、数据分析等智能应用日益普及。人们在使用这些应用的同时，也消耗着大量的词元。目前，中国每天处理的词元已超过500万亿，位居世界前列。由于词元价格低廉，智能服务得以走进千家万户，越来越多的普通人享受到了技术进步带来的便利。词元如同水和电一样，正在成为智能时代不可或缺的基础资源，为经济社会的数字化转型注入强大动力。</div>
   <div class="recite" onclick="this.classList.toggle('hide-en')"><div class="r-hint">👆 点这里遮住英文 · 看中文回忆 · 再点恢复</div><div class="seg"><div class="s-label">第 1 句</div><div class="sam-zh">词元是人工智能大模型处理语言文字的最小单位。</div><div class="sam-en">A token is the smallest unit that large AI models use to process language.</div></div><div class="seg"><div class="s-label">第 2 句</div><div class="sam-zh">近年来，中国人工智能产业蓬勃发展，大模型技术日新月异，聊天、写作、翻译、数据分析等智能应用日益普及。</div><div class="sam-en">In recent years, China's AI industry has been booming, with large model technology advancing rapidly. Smart applications such as chatting, writing, translation and data analysis have become increasingly popular.</div></div><div class="seg"><div class="s-label">第 3 句</div><div class="sam-zh">人们在使用这些应用的同时，也消耗着大量的词元。</div><div class="sam-en">While using these applications, people also consume a large number of tokens.</div></div><div class="seg"><div class="s-label">第 4 句</div><div class="sam-zh">目前，中国每天处理的词元已超过500万亿，位居世界前列。</div><div class="sam-en">At present, China processes more than 500 trillion tokens every day, ranking among the highest in the world.</div></div><div class="seg"><div class="s-label">第 5 句</div><div class="sam-zh">由于词元价格低廉，智能服务得以走进千家万户，越来越多的普通人享受到了技术进步带来的便利。</div><div class="sam-en">Since tokens are cheap, AI services have reached millions of households, and more and more ordinary people are enjoying the convenience brought by technological progress.</div></div><div class="seg"><div class="s-label">第 6 句</div><div class="sam-zh">词元如同水和电一样，正在成为智能时代不可或缺的基础资源，为经济社会的数字化转型注入强大动力。</div><div class="sam-en">Like water and electricity, tokens are becoming an essential resource in the intelligent era, injecting strong momentum into the digital transformation of the economy and society.</div></div></div>
 </div>
 
-<!-- ================= 版本二 ================= -->
 <div class="card">
-  <div class="v-tag v2">版本二 · 场景对仗版</div>
-  <div class="c-s">仿 2026.6 无人机真题（在农村…在城市…）</div>
-  <div class="prompt">词元是人工智能大模型处理语言文字的最小单位。随着智能技术的普及，大模型已成为人们工作和生活中的得力助手。在日常生活中，人们用大模型聊天、写作、翻译，获取各种信息。在工作领域，大模型帮助人们分析数据、处理文档，大大提高了工作效率。目前，中国每天处理的词元已超过500万亿，位居世界前列。词元价格低廉，使智能服务惠及千家万户，越来越多的普通人享受到了技术进步带来的便利。在智能时代，词元如同水和电一样，正在成为不可或缺的基础资源。</div>
-  <div class="recite" onclick="this.classList.toggle('hide-en')"><div class="r-hint">👆 点这里遮住英文 · 看中文回忆 · 再点恢复</div><div class="seg"><div class="s-label">第 1 句</div><div class="sam-zh">词元是人工智能大模型处理语言文字的最小单位。</div><div class="sam-en">A token is the smallest unit that large AI models use to process language.</div></div><div class="seg"><div class="s-label">第 2 句</div><div class="sam-zh">随着智能技术的普及，大模型已成为人们工作和生活中的得力助手。</div><div class="sam-en">With the spread of intelligent technology, large models have become helpful assistants in people's work and daily life.</div></div><div class="seg"><div class="s-label">第 3 句</div><div class="sam-zh">在日常生活中，人们用大模型聊天、写作、翻译，获取各种信息。</div><div class="sam-en">In daily life, people use large models to chat, write, translate and get all kinds of information.</div></div><div class="seg"><div class="s-label">第 4 句</div><div class="sam-zh">在工作领域，大模型帮助人们分析数据、处理文档，大大提高了工作效率。</div><div class="sam-en">At work, large models help people analyze data and process documents, greatly improving work efficiency.</div></div><div class="seg"><div class="s-label">第 5 句</div><div class="sam-zh">目前，中国每天处理的词元已超过500万亿，位居世界前列。</div><div class="sam-en">At present, China processes more than 500 trillion tokens every day, ranking among the highest in the world.</div></div><div class="seg"><div class="s-label">第 6 句</div><div class="sam-zh">词元价格低廉，使智能服务惠及千家万户，越来越多的普通人享受到了技术进步带来的便利。</div><div class="sam-en">Since tokens are cheap, intelligent services have benefited millions of households, and more and more ordinary people are enjoying the convenience brought by technological progress.</div></div><div class="seg"><div class="s-label">第 7 句</div><div class="sam-zh">在智能时代，词元如同水和电一样，正在成为不可或缺的基础资源。</div><div class="sam-en">In the intelligent era, like water and electricity, tokens are becoming an essential resource.</div></div></div>
-</div>
-
-<!-- ================= 版本三 ================= -->
-<div class="card">
-  <div class="v-tag v3">版本三 · 产业成就版</div>
-  <div class="c-s">仿青藏高原句式（不仅…而且／人们有理由相信）</div>
-  <div class="prompt">词元是人工智能大模型处理语言文字的最小单位。近年来，中国人工智能产业发展迅速，大模型技术不断创新，智能应用日益普及。如今，中国每天处理的词元已超过500万亿，位居世界前列。得益于词元价格低廉，智能服务得以走进千家万户，广泛应用于教育、医疗、交通等领域。低成本、高效率的词元不仅为企业创造了巨大的商机，也让越来越多的普通人享受到了智能技术带来的便利。人们有理由相信，词元将为经济社会的数字化转型注入强大动力。</div>
-  <div class="recite" onclick="this.classList.toggle('hide-en')"><div class="r-hint">👆 点这里遮住英文 · 看中文回忆 · 再点恢复</div><div class="seg"><div class="s-label">第 1 句</div><div class="sam-zh">词元是人工智能大模型处理语言文字的最小单位。</div><div class="sam-en">A token is the smallest unit that large AI models use to process language.</div></div><div class="seg"><div class="s-label">第 2 句</div><div class="sam-zh">近年来，中国人工智能产业发展迅速，大模型技术不断创新，智能应用日益普及。</div><div class="sam-en">In recent years, China's AI industry has developed rapidly, with large model technology constantly innovating and smart applications becoming increasingly popular.</div></div><div class="seg"><div class="s-label">第 3 句</div><div class="sam-zh">如今，中国每天处理的词元已超过500万亿，位居世界前列。</div><div class="sam-en">Today, China processes more than 500 trillion tokens every day, ranking among the highest in the world.</div></div><div class="seg"><div class="s-label">第 4 句</div><div class="sam-zh">得益于词元价格低廉，智能服务得以走进千家万户，广泛应用于教育、医疗、交通等领域。</div><div class="sam-en">Thanks to the low price of tokens, intelligent services have reached millions of households and are widely used in education, healthcare, transportation and other fields.</div></div><div class="seg"><div class="s-label">第 5 句</div><div class="sam-zh">低成本、高效率的词元不仅为企业创造了巨大的商机，也让越来越多的普通人享受到了智能技术带来的便利。</div><div class="sam-en">With low costs and high efficiency, tokens have not only created huge business opportunities for companies but also allowed more and more ordinary people to enjoy the convenience brought by intelligent technology.</div></div><div class="seg"><div class="s-label">第 6 句</div><div class="sam-zh">人们有理由相信，词元将为经济社会的数字化转型注入强大动力。</div><div class="sam-en">People have good reason to believe that tokens will inject strong momentum into the digital transformation of the economy and society.</div></div></div>
-</div>
-
-<!-- ================= 版本四 ================= -->
-<div class="card">
-  <div class="v-tag v4">版本四 · 今昔对比版</div>
-  <div class="c-s">仿黄土高原结构（过去→现在→未来）</div>
-  <div class="prompt">词元是人工智能大模型处理语言文字的最小单位。过去，由于价格昂贵，人工智能服务只有少数企业和研究人员才能使用。近年来，随着技术的进步，词元价格大幅下降，大模型应用走进了大众生活。如今，中国每天处理的词元已超过500万亿，位居世界前列。普通人只需支付很少的费用，就能用大模型聊天、写作、翻译，享受智能技术带来的便利。专家预计，词元的使用量未来仍将快速增长。作为智能时代的基础资源，词元正在为经济社会的发展注入源源不断的动力。</div>
-  <div class="recite" onclick="this.classList.toggle('hide-en')"><div class="r-hint">👆 点这里遮住英文 · 看中文回忆 · 再点恢复</div><div class="seg"><div class="s-label">第 1 句</div><div class="sam-zh">词元是人工智能大模型处理语言文字的最小单位。</div><div class="sam-en">A token is the smallest unit that large AI models use to process language.</div></div><div class="seg"><div class="s-label">第 2 句</div><div class="sam-zh">过去，由于价格昂贵，人工智能服务只有少数企业和研究人员才能使用。</div><div class="sam-en">In the past, because of the high price, AI services were available only to a few companies and researchers.</div></div><div class="seg"><div class="s-label">第 3 句</div><div class="sam-zh">近年来，随着技术的进步，词元价格大幅下降，大模型应用走进了大众生活。</div><div class="sam-en">In recent years, with the progress of technology, the price of tokens has dropped sharply, and large model applications have entered people's daily life.</div></div><div class="seg"><div class="s-label">第 4 句</div><div class="sam-zh">如今，中国每天处理的词元已超过500万亿，位居世界前列。</div><div class="sam-en">Today, China processes more than 500 trillion tokens every day, ranking among the highest in the world.</div></div><div class="seg"><div class="s-label">第 5 句</div><div class="sam-zh">普通人只需支付很少的费用，就能用大模型聊天、写作、翻译，享受智能技术带来的便利。</div><div class="sam-en">Ordinary people can chat, write and translate with large models at a very low cost and enjoy the convenience brought by intelligent technology.</div></div><div class="seg"><div class="s-label">第 6 句</div><div class="sam-zh">专家预计，词元的使用量未来仍将快速增长。</div><div class="sam-en">Experts predict that the use of tokens will continue to grow rapidly in the future.</div></div><div class="seg"><div class="s-label">第 7 句</div><div class="sam-zh">作为智能时代的基础资源，词元正在为经济社会的发展注入源源不断的动力。</div><div class="sam-en">As a basic resource of the intelligent era, tokens are injecting a continuous stream of power into economic and social development.</div></div></div>
+  <div class="c-t">⭐ 亮点表达</div>
+  <div class="ov-item"><div class="ov-en">the smallest unit that …</div><div class="ov-zh">……的最小单位（定语从句，下定义神器）</div></div><div class="ov-item"><div class="ov-en">boom / advance rapidly / become increasingly popular</div><div class="ov-zh">蓬勃发展／日新月异／日益普及</div></div><div class="ov-item"><div class="ov-en">consume a large number of tokens</div><div class="ov-zh">消耗大量的词元</div></div><div class="ov-item"><div class="ov-en">more than 500 trillion</div><div class="ov-zh">超过 500 万亿（万亿 = trillion，六级经典坑）</div></div><div class="ov-item"><div class="ov-en">rank among the highest in the world</div><div class="ov-zh">位居世界前列</div></div><div class="ov-item"><div class="ov-en">reach millions of households</div><div class="ov-zh">走进千家万户</div></div><div class="ov-item"><div class="ov-en">enjoy the convenience brought by …</div><div class="ov-zh">享受到……带来的便利</div></div><div class="ov-item"><div class="ov-en">Like water and electricity, …</div><div class="ov-zh">如同水和电一样（比喻句开头）</div></div><div class="ov-item"><div class="ov-en">inject strong momentum into …</div><div class="ov-zh">为……注入强大动力（收尾句型）</div></div>
 </div>
 
 <div class="foot">
-  <div class="done">四版背熟任意一版即可上考场，回微信「翻译已背」✓</div>
+  <div class="done">背完回微信「翻译已背」✓ 版本二三四见另外三条链接</div>
 </div>
 </div>
 </body>
